@@ -1,0 +1,11 @@
+{
+  "name": "it-compass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive IT career explorer with decision tree, skill map, and learning roadmap",
+  "scripts": {
+    "dev": "python3 app.py",
+    "start": "python3 app.py",
+    "check": "node --check data.js && node --check app.js"
+  }
+}

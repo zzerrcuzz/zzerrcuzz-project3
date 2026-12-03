@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="IT Compass แอปสำรวจเส้นทางอาชีพไอทีผ่านต้นไม้การตัดสินใจ แผนที่ทักษะ และแผนเรียนรู้ที่ปรับได้">
+  <title>IT Compass — ค้นพบเส้นทางอาชีพไอที</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101827'/%3E%3Ccircle cx='32' cy='17' r='6' fill='%23ffb454'/%3E%3Cpath d='M32 23v9M17 43l15-11 15 11M17 43v8M47 43v8' fill='none' stroke='%237dd3fc' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='51' r='4' fill='%23a78bfa'/%3E%3Ccircle cx='47' cy='51' r='4' fill='%236ee7b7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9 4.9-2.1Z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx="1.5"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.5"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.5"/><path d="M12 7.5v4M5.5 16.5v-5h13v5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 5H15a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h7.5"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4v-17Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.2a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .8-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18H7Z"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 18h2"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 3.9 3.1l1 5A3 3 0 0 1 17.5 19l-2-2h-7l-2 2a3 3 0 0 1-4.4-3.9l1-5A4 4 0 0 1 7 7Z"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 5.1V20"/></symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v7"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <a class="brand" href="#explore" aria-label="IT Compass หน้าแรก">
+        <span class="brand-mark"><svg class="icon"><use href="#i-compass"></use></svg></span>
+        <span><strong>IT Compass</strong><small>หาเส้นทางที่ใช่ของคุณ</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <a href="#explore" class="nav-item active" data-route="explore"><svg class="icon"><use href="#i-tree"></use></svg><span>สำรวจเส้นทาง</span><span class="nav-index">01</span></a>
+        <a href="#skills" class="nav-item" data-route="skills"><svg class="icon"><use href="#i-map"></use></svg><span>แผนที่ทักษะ</span><span class="nav-index">02</span></a>
+        <a href="#roadmap" class="nav-item" data-route="roadmap"><svg class="icon"><use href="#i-route"></use></svg><span>เส้นทางเรียนรู้</span><span class="nav-index">03</span></a>
+        <a href="#saved" class="nav-item" data-route="saved"><svg class="icon"><use href="#i-bookmark"></use></svg><span>อาชีพที่บันทึก</span><span class="nav-count" id="savedCount">0</span></a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <div class="note-icon"><svg class="icon"><use href="#i-sparkles"></use></svg></div>
+        <p>ไม่ต้องรีบตัดสินใจ</p>
+        <span>สำรวจให้สนุก แล้วค่อยเลือกเส้นทางที่อยากลอง</span>
+        <div class="note-progress"><i id="sidebarProgress"></i></div>
+        <small id="sidebarProgressText">เริ่มต้นเส้นทางของคุณ</small>
+      </div>
+      <div class="profile">
+        <span class="avatar">YOU</span>
+        <span><strong>นักสำรวจสายไอที</strong><small>Personal workspace</small></span>
+        <span class="online-dot" title="พร้อมใช้งาน"></span>
+      </div>
+    </aside>
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="เปิดเมนู"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="breadcrumb"><span>IT Compass</span><span>/</span><strong id="breadcrumbCurrent">สำรวจเส้นทาง</strong></div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input id="careerSearch" type="search" placeholder="ค้นหาอาชีพ เช่น Frontend, AI..." autocomplete="off" aria-label="ค้นหาอาชีพ">
+            <kbd>⌘ K</kbd>
+            <div class="search-results" id="searchResults" hidden></div>
+          </div>
+          <span class="topbar-divider"></span>
+          <button class="icon-button" id="helpButton" aria-label="วิธีใช้งาน" title="วิธีใช้งาน"><svg class="icon"><use href="#i-sparkles"></use></svg></button>
+          <span class="avatar avatar-small">YOU</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" id="view-explore" data-view="explore">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="pulse-dot"></span> INTERACTIVE CAREER EXPLORER</span>
+              <h1>ค้นพบเส้นทางไอที<br><em>ที่ใช่สำหรับคุณ</em></h1>
+              <p>ตอบคำถามทีละขั้น แล้วดูว่าความสนใจของคุณพาไปถึงอาชีพใด พร้อมแผนทักษะและเส้นทางเรียนที่นำไปใช้ได้จริง</p>
+              <div class="hero-actions">
+                <button class="button button-primary" id="startExplore">เริ่มสำรวจ <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+                <button class="button button-ghost" id="showAllCareers">ดูอาชีพทั้งหมด</button>
+              </div>
+              <div class="hero-stats">
+                <div><strong>12</strong><span>อาชีพไอที</span></div>
+                <div><strong>35+</strong><span>ทักษะหลัก</span></div>
+                <div><strong>4</strong><span>ระดับการตัดสินใจ</span></div>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="orbit orbit-three"></div>
+              <div class="hero-core"><svg class="icon"><use href="#i-compass"></use></svg></div>
+              <div class="float-node float-code"><svg class="icon"><use href="#i-code"></use></svg><span>Development</span></div>
+              <div class="float-node float-data"><svg class="icon"><use href="#i-database"></use></svg><span>Data & AI</span></div>
+              <div class="float-node float-security"><svg class="icon"><use href="#i-shield"></use></svg><span>Security</span></div>
+              <div class="hero-caption"><span></span> YOUR NEXT CHAPTER STARTS HERE</div>
+            </div>
+          </div>
+
+          <div class="section-heading explorer-heading" id="explorer">
+            <div><span class="section-kicker">DECISION TREE</span><h2>เริ่มจากสิ่งที่คุณสนใจ</h2></div>
+            <div class="step-indicator"><span id="stepNumber">1</span> / 3 ขั้นตอน</div>
+          </div>
+
+          <div class="explorer-grid">
+            <article class="panel decision-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">เส้นทางของคุณ</span><h3 id="decisionTitle">เลือกหมวดที่อยากสำรวจ</h3></div>
+                <div class="button-group">
+                  <button class="icon-button small" id="backButton" aria-label="ย้อนกลับ" title="ย้อนกลับ"><svg class="icon"><use href="#i-arrow-left"></use></svg></button>
+                  <button class="icon-button small" id="resetButton" aria-label="เริ่มใหม่" title="เริ่มใหม่"><svg class="icon"><use href="#i-reset"></use></svg></button>
+                </div>
+              </div>
+              <div class="breadcrumbs" id="decisionBreadcrumbs" aria-label="เส้นทางที่เลือก"></div>
+              <div id="decisionContent" aria-live="polite"></div>
+            </article>
+
+            <article class="panel tree-panel">
+              <div class="panel-head tree-head">
+                <div><span class="panel-kicker">LIVE MAP</span><h3>ต้นไม่อาชีพไอที</h3></div>
+                <div class="tree-tools">
+                  <button class="icon-button small" id="zoomOut" aria-label="ย่อแผนที่" title="ย่อ"><svg class="icon"><use href="#i-minus"></use></svg></button>
+                  <button class="icon-button small" id="zoomIn" aria-label="ขยายแผนที่" title="ขยาย"><svg class="icon"><use href="#i-plus"></use></svg></button>
+                  <button class="icon-button small" id="zoomFit" aria-label="ปรับแผนที่ให้พอดี" title="ปรับพอดี"><svg class="icon"><use href="#i-fit"></use></svg></button>
+                </div>
+              </div>
+              <div class="tree-legend">
+                <span><i class="legend-dot root"></i>Root</span>
+                <span><i class="legend-dot parent"></i>Parent</span>
+                <span><i class="legend-dot leaf"></i>Career</span>
+                <span><i class="legend-line"></i>Path ที่เลือก</span>
+              </div>
+              <div class="tree-canvas" id="treeCanvas">
+            <svg id="careerTree" viewBox="0 0 1100 700" role="group" aria-label="ต้นไม้การตัดสินใจเลือกอาชีพไอที"></svg>
+              </div>
+              <p class="tree-hint"><svg class="icon"><use href="#i-sparkles"></use></svg> คลิกที่โหนดใดก็ได้เพื่อข้ามไปยังเส้นทางนั้น</p>
+            </article>
+          </div>
+
+          <div class="section-heading careers-heading">
+            <div><span class="section-kicker">EXPLORE ROLES</span><h2>สายอาชีพที่น่าสนใจ</h2></div>
+            <div class="filter-chips" id="careerFilters" aria-label="กรองอาชีพตามหมวด">
+              <button class="chip active" data-filter="all">ทั้งหมด</button>
+              <button class="chip" data-filter="dev">Development</button>
+              <button class="chip" data-filter="data">Data & AI</button>
+              <button class="chip" data-filter="sec">Security & Infra</button>
+            </div>
+          </div>
+          <div class="career-grid" id="careerGrid"></div>
+        </section>
+
+        <section class="view" id="view-skills" data-view="skills">
+          <div class="page-heading">
+            <div><span class="section-kicker">SKILL CONSTELLATION</span><h1>แผนที่ทักษะของแต่ละอาชีพ</h1><p>ดูทักษะที่ควรเริ่ม ระดับความสำคัญ และเวลาเรียนรู้โดยประมาณของสายที่คุณเลือก</p></div>
+            <label class="select-label">เลือกอาชีพ
+              <select id="skillCareerSelect"></select>
+            </label>
+          </div>
+
+          <div class="career-summary" id="skillCareerSummary"></div>
+
+          <div class="skills-layout">
+            <article class="panel skill-map-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">INTERACTIVE MAP</span><h3>Skill constellation</h3></div>
+                <span class="subtle-badge">คลิกดวงเพื่อดูรายละเอียด</span>
+              </div>
+              <div class="skill-map-wrap">
+                <svg id="skillMap" viewBox="0 0 780 520" role="group" aria-label="แผนที่ทักษะของอาชีพ"></svg>
+              </div>
+            </article>
+            <aside class="stack">
+              <article class="panel skill-detail" id="skillDetail"></article>
+              <article class="panel skill-list-panel">
+                <div class="panel-head"><div><span class="panel-kicker">PRIORITY</span><h3>ทักษะทั้งหมด</h3></div><span class="subtle-badge" id="skillCountBadge"></span></div>
+                <div class="skill-list" id="skillList"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-roadmap" data-view="roadmap">
+          <div class="page-heading">
+            <div><span class="section-kicker">LEARNING ROADMAP</span><h1>แปลงเป้าหมายเป็นแผนที่ทำได้</h1><p>ปรับเวลาที่จัดได้ต่อสัปดาห์ แล้ววางแผนเรียนรู้และทำโปรเจกต์เป็นขั้นตอน</p></div>
+            <label class="select-label">สายอาชีพ
+              <select id="roadmapCareerSelect"></select>
+            </label>
+          </div>
+
+          <div class="roadmap-summary" id="roadmapSummary"></div>
+          <div class="roadmap-layout">
+            <article class="panel roadmap-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">STEP BY STEP</span><h3>เส้นทาง 4 เฟส</h3></div>
+                <button class="button button-secondary small-button" id="downloadRoadmap"><svg class="icon"><use href="#i-download"></use></svg> ดาวน์โหลดแผน</button>
+              </div>
+              <div class="timeline" id="roadmapTimeline"></div>
+            </article>
+            <aside class="stack">
+              <article class="panel hours-panel">
+                <div class="panel-head"><div><span class="panel-kicker">YOUR PACE</span><h3>เวลาที่ต้องการลงทุน</h3></div><svg class="icon accent-icon"><use href="#i-clock"></use></svg></div>
+                <div class="hours-value"><strong id="hoursValue">10</strong><span>ชั่วโมง / สัปดาห์</span></div>
+                <input class="range" id="hoursRange" type="range" min="4" max="20" step="2" value="10" aria-label="ชั่วโมงเรียนรู้ต่อสัปดาห์">
+                <div class="range-labels"><span>ค่อย ๆ ไป</span><span>โฟกัสสูง</span></div>
+                <p class="muted small-text">เวลาที่แสดงเป็นประมาณการจากนาทีเรียนรู้ต่อสัปดาห์ ปรับได้ตามจังหวะของคุณ</p>
+              </article>
+              <article class="panel project-panel" id="roadmapProject"></article>
+              <article class="panel resource-panel" id="roadmapResources"></article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-saved" data-view="saved">
+          <div class="page-heading">
+            <div><span class="section-kicker">YOUR SHORTLIST</span><h1>อาชีพที่คุณบันทึกไว้</h1><p>เก็บสายที่สนใจ เปรียบเทียบทักษะ และกลับมาดูแผนการเรียนรู้ได้ทุกเมื่อ</p></div>
+            <button class="button button-primary" id="exploreMore">สำรวจเพิ่ม <svg class="icon"><use href="#i-plus"></use></svg></button>
+          </div>
+          <div id="savedContent"></div>
+          <article class="panel compare-panel">
+            <div class="panel-head">
+              <div><span class="panel-kicker">SIDE BY SIDE</span><h3>เปรียบเทียบสองสายอาชีพ</h3></div>
+              <span class="subtle-badge">เลือกได้สูงสุด 2 สาย</span>
+            </div>
+            <div class="compare-selects">
+              <label><span>สายที่ 1</span><select id="compareA"></select></label>
+              <span class="compare-vs">VS</span>
+              <label><span>สายที่ 2</span><select id="compareB"></select></label>
+            </div>
+            <div class="compare-table-wrap" id="compareTable"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>IT Compass · Interactive Career Discovery</span>
+        <span>ข้อมูลอาชีพและช่วงเงินเดือนเป็นค่าประมาณเพื่อการสาธิต</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button class="icon-button modal-close" id="closeHelp" aria-label="ปิด"><svg class="icon"><use href="#i-close"></use></svg></button>
+      <span class="modal-icon"><svg class="icon"><use href="#i-compass"></use></svg></span>
+      <span class="section-kicker">QUICK START</span>
+      <h2 id="helpTitle">ใช้ IT Compass ใน 3 นาที</h2>
+      <div class="help-steps">
+        <div><span>01</span><p><strong>เลือกเส้นทาง</strong>ตอบคำถามหรือคลิกโหนดบนต้นไม้เพื่อไปถึงอาชีพที่สนใจ</p></div>
+        <div><span>02</span><p><strong>ดูแผนที่ทักษะ</strong>คลิกดวงทักษะเพื่อดูรายละเอียดและลำดับความสำคัญ</p></div>
+        <div><span>03</span><p><strong>สร้างแผนการเรียนรู้</strong>ปรับชั่วโมงต่อสัปดาห์ แล้วติ๊กข้อที่เรียนจบ ระบบจะจำไว้ให้</p></div>
+      </div>
+      <button class="button button-primary full-width" id="helpStart">เริ่มต้นเลย <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
